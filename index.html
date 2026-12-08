@@ -2659,7 +2659,7 @@ if (form) {
     iff('nameError').style.display = 'none';
     var g = function (n) { return (f.elements[n] && f.elements[n].value || '').trim(); };
     var btn = f.querySelector('button[type=submit]'); if (btn) { btn.disabled = true; btn.style.opacity = '.6'; }
-    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: 'ea8b9638-6d72-4c16-82da-465b7c83cc2d', subject: (g('type') || 'Enquiry') + ' from ' + name + ' (Kennix website)', from_name: 'Kennix Automobile website', Type: g('type'), Name: name, 'Phone / WhatsApp': g('phone'), Car: g('car'), Year: g('year'), Services: g('services'), Message: g('message'), Page: 'Desktop' }) })
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: 'c68c9d28-3f12-4d51-ade9-fa811d954fc2', subject: (g('type') || 'Enquiry') + ' from ' + name + ' (Kennix website)', from_name: 'Kennix Automobile website', Type: g('type'), Name: name, 'Phone / WhatsApp': g('phone'), Car: g('car'), Year: g('year'), Services: g('services'), Message: g('message'), Page: 'Desktop' }) })
       .then(function (r) { return r.json(); })
       .then(function (j) { if (j.success === false || j.success === 'false') throw new Error(j.message); iff('notSubmitted').style.display = 'none'; iff('submitted').style.display = 'contents'; })
       .catch(function () { if (btn) { btn.disabled = false; btn.style.opacity = ''; } alert('Sorry, the message could not be sent. Please contact us on WhatsApp: +86 152 4715 6225'); });
